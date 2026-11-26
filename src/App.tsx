@@ -1,10 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, Bed, Check, List, MapPin, Sparkle, SwimmingPool, X } from '@phosphor-icons/react'
+import { ArrowRight, Check, List, MapPin, Sparkle, SwimmingPool, X } from '@phosphor-icons/react'
 import { tr, trArr, trObjArr, type Lang } from './i18n'
 
 type FaqItem = { q: string; a: string }
 type Room = { name: string; price: string; text: string; features: string[] }
 type Item = { title: string; text: string }
+
+const ROOM_IMAGES = [
+  'https://images.pexels.com/photos/17735412/pexels-photo-17735412/free-photo-of-modern-hotel-bedroom.jpeg?cs=tinysrgb&dpr=1&w=500',
+  'https://images.pexels.com/photos/34496715/pexels-photo-34496715/free-photo-of-luxury-hotel-room-interior-in-dubai.jpeg?cs=tinysrgb&dpr=1&w=500',
+  'https://images.pexels.com/photos/26859049/pexels-photo-26859049/free-photo-of-luxurious-bedroom-with-hot-tub-and-balcony-in-hotel.jpeg?cs=tinysrgb&dpr=1&w=500',
+]
+
+const GALLERY_IMAGES = [
+  'https://images.pexels.com/photos/33136858/pexels-photo-33136858/free-photo-of-elegant-courtyard-with-modern-white-furniture.jpeg?cs=tinysrgb&dpr=1&w=500',
+  'https://images.pexels.com/photos/2259226/pexels-photo-2259226.jpeg?cs=tinysrgb&dpr=1&w=500',
+  'https://images.pexels.com/photos/262047/pexels-photo-262047.jpeg?cs=tinysrgb&dpr=1&w=500',
+  'https://images.pexels.com/photos/14547139/pexels-photo-14547139.jpeg?cs=tinysrgb&dpr=1&w=500',
+]
 
 function Tagline({ text }: { text: string }) {
   const words = text.split(' ')
@@ -115,9 +128,9 @@ export default function App() {
           <h2 className="heading-3 text-center">{t('rooms.title')}</h2>
           <p className="body-3 text-[#d4d4d4] text-center mt-4">{t('rooms.sub')}</p>
           <div className="grid md:grid-cols-3 gap-4 mt-12">
-            {rooms.map((r) => (
+            {rooms.map((r, i) => (
               <article key={r.name} className="rounded-2xl border border-[#313131] bg-[#1f1f1f] overflow-hidden flex flex-col motion-hover hover:bg-[#272727]">
-                <div className="h-40 bg-[#272727] flex items-center justify-center"><Bed size={48} className="text-[#c9a227]" /></div>
+                <div className="h-40 overflow-hidden"><img src={ROOM_IMAGES[i]} alt={r.name} loading="lazy" className="h-full w-full object-cover" /></div>
                 <div className="p-8 flex flex-col flex-1">
                   <h3 className="title-1">{r.name}</h3>
                   <p className="heading-5 mt-4 text-[#c9a227]">{r.price}</p>
@@ -160,8 +173,8 @@ export default function App() {
           <p className="body-3 text-[#d4d4d4] mt-4 flex items-center justify-center gap-2"><MapPin size={20} className="text-[#c9a227]" /> {t('location.address')}</p>
           <p className="body-3 text-[#d4d4d4] mt-2">{t('location.sub')}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
-            {galleryItems.map((g) => (
-              <div key={g} className="rounded-2xl bg-[#272727] aspect-square flex items-end p-4"><span className="caption-4 bg-[#131209]/90 rounded-lg px-3 py-2">{g}</span></div>
+            {galleryItems.map((g, i) => (
+              <div key={g} className="relative rounded-2xl aspect-square overflow-hidden"><img src={GALLERY_IMAGES[i]} alt={g} loading="lazy" className="absolute inset-0 h-full w-full object-cover" /><span className="caption-4 absolute bottom-4 start-4 bg-[#131209]/90 rounded-lg px-3 py-2">{g}</span></div>
             ))}
           </div>
           <h3 className="heading-5 mt-12">{t('gallery.title')}</h3>
